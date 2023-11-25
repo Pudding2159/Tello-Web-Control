@@ -3,7 +3,7 @@ import React from 'react';
 
 function DroneControl() {
   const sendCommand = (command) => {
-    fetch('https://688c-147-232-180-101.ngrok.io/command', {
+    fetch('https://8d68-147-232-180-101.ngrok.io/command', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
