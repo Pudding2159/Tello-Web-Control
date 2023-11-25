@@ -3,7 +3,7 @@ import React from 'react';
 
 function DroneControl() {
   const sendCommand = (command) => {
-    fetch('http://172.30.16.1:8000/command', {
+    fetch('https://172.30.16.1:8000/command', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
