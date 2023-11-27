@@ -1,3 +1,4 @@
+'use client'
 import React, { useState } from 'react';
 
 function DroneControl() {
@@ -32,3 +33,4 @@ function DroneControl() {
 }
 
 export default DroneControl;
+
