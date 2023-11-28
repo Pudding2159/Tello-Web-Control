@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next -H 147.232.180.60",
+    "dev": "next dev",
     "build": "next build",
-    "start": "next -H 147.232.180.60",
+    "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {

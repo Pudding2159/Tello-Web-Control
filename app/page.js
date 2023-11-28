@@ -1,27 +1,15 @@
 'use client'
-import React from 'react';
+import React, { useState } from 'react';
+import Main from '@/component/Main';
+import Title from '@/component/Title';
 
-function DroneControl() {
-  const sendCommand = (command) => {
-    fetch('http://172.30.16.1:8000/command', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ command }),
-    })
-    .then(response => response.json())
-    .then(data => console.log(data))
-    .catch(error => console.error('Error:', error));
-  };
-
+function Page() {
   return (
     <div>
-      <button onClick={() => sendCommand('takeoff')}>Взлет</button>
-      <button onClick={() => sendCommand('land')}>Посадка</button>
-      {/* Добавьте здесь другие кнопки для команд */}
+      <Title/>
+      <Main/>
     </div>
-  );
+  )
 }
 
-export default DroneControl;
+export default Page;
