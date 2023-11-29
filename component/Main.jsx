@@ -32,7 +32,7 @@ function Main() {
         {currentSlide === 1 && (
           <div className="flex flex-col space-y-10">
                 <a
-              href="/public/My_app.rar" // Путь к файлу относительно папки public
+              href="/My_app.rar" // Путь к файлу относительно папки public
               download
               className="bg-purple-500 text-white p-2 rounded"
             >
