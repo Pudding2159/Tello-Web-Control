@@ -1,0 +1,33 @@
+@font-face {
+    font-family: 'My_61';
+    src: url('/fonts/Neutro-Bold.otf') format('opentype');
+}
+@font-face {
+    font-family: 'LilGrotesk Regular';
+    src: url('/fonts/LilGrotesk-Regular.otf') format('opentype');
+}
+@font-face {
+    font-family: 'My_69';
+    src: url('/fonts/behance-637fcbadf169d.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'My_38';
+    src: url('/fonts/Fontspring-DEMO-integralcf-heavy.otf') format('opentype');
+}
+
+.font-face-Neutro {
+    font-family: "My_61";
+}
+
+.font-face-lr {
+    font-family: "LilGrotesk Regular";
+}
+
+.font-face-my69 {
+    font-family: "My_69";
+}
+
+.font-face-Spring {
+    font-family: "My_38";
+}
