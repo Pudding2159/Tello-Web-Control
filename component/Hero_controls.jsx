@@ -67,16 +67,16 @@ function Hero_controls() {
                 <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12 pt-5 ">
 
                     <div className='flex flex-col  justify-start items-start h-full w-full pt-5'>
-                        <img alt="" src="https://firebasestorage.googleapis.com/v0/b/flowspark-1f3e0.appspot.com/o/Tailspark%20Images%2FPlaceholder%20Image.svg?alt=media&token=375a1ea3-a8b6-4d63-b975-aac8d0174074"   className="w-full h-1/2 object-cover"
+                        <img alt="" src="https://cdn.dribbble.com/userupload/42047401/file/original-1ede16e9804f9c5398e6e710890a95fb.gif"   className="w-full h-1/2 object-cover rounded-3xl"
                         />
                         <div className='w-full border-t mt-3'>
                             <h5 className="text-2xl font-mono pt-2">Video Quality</h5>
 
                             <div className='w-full grid grid-cols-4 gap-4 pt-5'>
-                                <button onClick={() => sendCommand('takeoff')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">144p</button>
-                                <button onClick={() => sendCommand('battery')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">240p</button>
-                                <button onClick={() => sendCommand('land')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">360p</button>
-                                <button onClick={() => sendCommand('land')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">480p</button>
+                                <button onClick={() => sendCommand('')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">144p</button>
+                                <button onClick={() => sendCommand('')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">240p</button>
+                                <button onClick={() => sendCommand('')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">360p</button>
+                                <button onClick={() => sendCommand('')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">480p</button>
 
                             </div>
                         </div>
