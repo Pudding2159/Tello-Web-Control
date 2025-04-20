@@ -16,54 +16,12 @@
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+.background {
+  /* абсолютный путь — без точки впереди */
+  background-image: url('/image/css_test1.png');
+  background-size: cover;
+  background-position: center;
 }
-
-
-
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    radial-gradient(circle, rgba(0, 0, 0, 0.713) 0%, rgba(0, 0, 0, 0) 80%),
-    radial-gradient(circle, rgba(95, 95, 95, 0.484) 0%, #dedede6b 100%), 
-    url('/image/Image_7.gif'),
-    repeating-linear-gradient(
-      45deg,
-      #606dbc,
-      #606dbc 10px,
-      #465298 10px,
-      #465298 20px
-    ); /* Добавлен клетчатый фон */
-  background-size: cover, cover, cover, auto;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-  background-position: center, center, center, 0 0;
-  background-attachment: fixed, fixed, fixed, scroll;
-}
-
-.background-button {
-  background-image: url('/image/200w.gif'), url('/image/css_test1.png');
-  width: 50px; /* Можно оставить желаемую ширину, но для полного заполнения ее нужно удалить */
-  height: 50px; /* Можно оставить желаемую высоту, но для полного заполнения ее нужно удалить */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-size: cover; /* Заполнение фоновым изображением */
-  /* Другие стили, которые вам могут понадобиться */
-}
-
-
-
 
 @keyframes blink-fade {
   0%, 100% { opacity: 1; }
