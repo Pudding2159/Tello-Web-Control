@@ -2,6 +2,7 @@
 import React from 'react';
 import { global } from 'styled-jsx/css';
 import '../style/glass.css'
+import '../style/Fonts.css'
 
 
 function Title() {
@@ -22,16 +23,16 @@ function Title() {
         <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-16">
           <div className='sm:max-w-2xl w-auto'>
             {/* Title */}
-            <h1 className="mb-4 text-4xl font-bold md:text-5xl md:leading-tight">
+            <h1 className="mb-4 text-4xl md:text-5xl md:leading-tight font-bold">
               Control your DJI Tello drone using WEB
             </h1>
 
-            <p className="mb-6 max-w-lg text-md md:text-xl text-gray-700 lg:mb-8">
+            <p className="mb-6 max-w-lg text-md md:text-xl text-gray-700 lg:mb-8 ">
               Control your DJI Tello from any browser with ease. Just download a small app for connection, and enjoy seamless drone management at your fingertips.
             </p>
             {/* Button */}
             <div className="mb-6 flex items-stretch md:mb-10 lg:mb-12">
-              <a href="#ConnecttoDrone" className="mr-5 rounded-xl bg-black px-8 py-4 text-center font-semibold text-white md:mr-6 lg:mr-8">
+              <a href="#ConnecttoDrone" className="mr-5 rounded-xl bg-black px-8 py-3 text-center font-semibold text-white md:mr-6 lg:mr-8">
                 Get Started
               </a>
               <a href="#Manual" className="flex items-center justify-center rounded-lg  border-2 border-black bg-gray-100 px-6 py-3 text-center font-bold">
@@ -55,7 +56,7 @@ function Title() {
             </div>
           </div>
           {/* Hero Image */}
-          <img src="https://www.technologycafe.ie/cdn/shop/products/image_a8ef39b8-21b9-40c9-b981-3d40392d83ad_1200x1200.png?v=1633347855" alt="" className="hidden lg:flex  h-full lg:max-w-xl" />
+          <img src="/image/tello.png" alt="" className="hidden lg:flex h-full max-w-xl " />
         </div>
       </div>
     </div>

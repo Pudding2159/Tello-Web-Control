@@ -1,4 +1,4 @@
-/* @font-face {
+@font-face {
     font-family: 'My_61';
     src: url('/fonts/Neutro-Bold.otf') format('opentype');
 }
@@ -26,7 +26,7 @@
 
 .font-face-my69 {
     font-family: "My_69";
-} */
+}
 
 .font-face-Spring {
     font-family: "My_38";
