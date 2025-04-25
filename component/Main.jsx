@@ -35,6 +35,10 @@ function Main() {
     <div id="Main" className="h-full flex flex-col  justify-center items-center  text-black z-30">
 
       <div className="h-full px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8 lg:py-20">
+        {/* <div className='flex w-full justify-start items-start pb-10'>
+          <p className='text-5xl font-semibold '>Select a connection method</p>
+
+        </div> */}
         <div className="h-full grid gap-8 row-gap-5 md:grid-cols-2">
           <div className="relative p-px overflow-hidden  border shadow-2xl">
             <div className="relative flex flex-col lg:flex-row h-full  bg-white rounded-sm">
@@ -46,7 +50,7 @@ function Main() {
                 />
               </div>
               <div className="flex flex-col justify-between flex-grow p-5">
-                <h6 className="mb-2 font-semibold text-4xl">
+                <h6 className="mb-2 font-bold text-4xl">
                   With Automatic Connection
                 </h6>
                 <ul className="list-none space-y-2 mt-2">
@@ -85,7 +89,7 @@ function Main() {
               </div>
               <div className="flex flex-col justify-between flex-grow p-5">
                 <div className='relative z-30'>
-                  <h6 className="mb-2 font-semibold text-4xl">
+                  <h6 className="mb-4 font-bold text-4xl">
                     With Manual Connection by Link
                   </h6>
                   <ul className="list-none space-y-2 mt-2">
