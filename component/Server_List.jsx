@@ -94,7 +94,7 @@ export default function ServerList() {
     const selectedServer = servers.find(s => s.serverId === selectedServerId)
 
     return (
-        <div className="w-full h-full flex justify-center items-center pt-20">
+        <div id = "servers" className="w-full h-full flex justify-center items-center pt-20">
             <div className='w-full max-w-5xl grid grid-cols-2 gap-10'>
                 <div className="flex-1">
 

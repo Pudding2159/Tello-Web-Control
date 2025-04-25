@@ -4,8 +4,17 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-
-
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBolt,
+  faCog,
+  faDatabase,
+  faTasks,
+  faRocket,
+  faSlidersH,
+  faBug,
+  faShareAlt,
+} from '@fortawesome/free-solid-svg-icons'
 function Main() {
   const [localAppUrl, setLocalAppUrl] = useState('');
   const router = useRouter();
@@ -19,7 +28,95 @@ function Main() {
   };
 
   return (
-    <div id="Main" className="flex flex-col  justify-center items-center h-auto text-black z-30">
+
+
+
+
+    <div id="Main" className="h-full flex flex-col  justify-center items-center  text-black z-30">
+
+      <div className="h-full px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8 lg:py-20">
+        <div className="h-full grid gap-8 row-gap-5 md:grid-cols-2">
+          <div className="relative p-px overflow-hidden  border shadow-2xl">
+            <div className="relative flex flex-col lg:flex-row h-full  bg-white rounded-sm">
+              <div className="flex-none w-1/4 h-full flex items-center justify-center">
+                <img
+                  src="https://img.freepik.com/premium-photo/3d-illustration-man-standing-server-rack_14117-978230.jpg?ga=GA1.1.634951443.1737852675&semt=ais_hybrid&w=740"
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-between flex-grow p-5">
+                <h6 className="mb-2 font-semibold text-4xl">
+                  With Automatic Connection
+                </h6>
+                <ul className="list-none space-y-2 mt-2">
+                  <li className="flex items-center gap-2">
+                    <FontAwesomeIcon icon={faBolt} />
+                    <span>No direct server access required-connection happens automatically.</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <FontAwesomeIcon icon={faCog} />
+                    <span>Simplified setup with no manual URL entry.</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <FontAwesomeIcon icon={faDatabase} />
+                    <span>Centralized management through a unified API.</span>
+                  </li>
+                </ul>
+                <a
+                  type="submit"
+                  href="servers"
+                  className="flex flex-row gap-3 items-center justify-center h-12 w-1/2 mt-5 px-6 mr-6 font-medium  text-white bg-black rounded-xl"
+                >
+                  <p>Start Connection </p>
+                </a>
+
+              </div>
+            </div>
+          </div>
+          <div className="relative p-px overflow-hidden border shadow-2xl">
+            <div className="relative flex flex-col lg:flex-row h-full  bg-white rounded-sm">
+              <div className="flex-none w-32 h-full flex items-center justify-center">
+                <img
+                  src="https://img.freepik.com/premium-photo/3d-two-hands-are-typing-light-blue-laptop_1008419-10685.jpg?ga=GA1.1.634951443.1737852675&semt=ais_hybrid&w=740"
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-between flex-grow p-5">
+                <div className='relative z-30'>
+                  <h6 className="mb-2 font-semibold text-4xl">
+                    With Manual Connection by Link
+                  </h6>
+                  <ul className="list-none space-y-2 mt-2">
+                    <li className="flex items-center gap-2">
+                      <FontAwesomeIcon icon={faRocket} />
+                      <span>Faster connection no database lookup or API roundtrip.</span>
+                    </li>
+
+                    <li className="flex items-center gap-2">
+                      <FontAwesomeIcon icon={faBug} />
+                      <span>Ideal for local testing and debugging without backend.</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <FontAwesomeIcon icon={faShareAlt} />
+                      <span>Easy to share direct links with team members.</span>
+                    </li>
+                  </ul>
+                </div>
+                <a
+                  href="#ConnecttoDrone"
+                  type="submit"
+                  className="flex flex-row gap-3 items-center justify-center h-12 w-1/2 mt-5 px-6 mr-6 font-medium  text-white bg-black rounded-xl"
+                >
+                  <p>Enter Link and Start</p>
+
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
 
       <div id="Download" className="px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8 lg:py-20 ">

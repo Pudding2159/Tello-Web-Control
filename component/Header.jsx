@@ -41,8 +41,8 @@ function Header() {
                         </div>
 
                         <div>
-                            <a className="group inline-flex items-center gap-x-2 py-2 px-3 bg-gray-800 font-medium text-sm text-white rounded-xl focus:outline-hidden" href="../templates/agency/index.html#contact">
-                                Start Registration
+                            <a className="group inline-flex items-center gap-x-2 py-2 px-3 bg-gray-800 font-medium text-sm text-white rounded-xl focus:outline-hidden" href="servers">
+                            Сonnect to a Drone
                             </a>
                         </div>
                     </div>
