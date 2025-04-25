@@ -32,8 +32,8 @@ function Title() {
             </p>
             {/* Button */}
             <div className="mb-6 flex items-stretch md:mb-10 lg:mb-12">
-              <a href="#ConnecttoDrone" className="mr-5 rounded-xl bg-black px-8 py-3 text-center font-semibold text-white md:mr-6 lg:mr-8">
-                Get Started
+              <a href="servers" className="mr-5 rounded-xl bg-black px-8 py-3 text-center font-semibold text-white md:mr-6 lg:mr-8">
+                Connect to a Drone
               </a>
               <a href="#Manual" className="flex items-center justify-center rounded-lg  border-2 border-black bg-gray-100 px-6 py-3 text-center font-bold">
                 View Manual
