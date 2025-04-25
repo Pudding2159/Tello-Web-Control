@@ -1,13 +1,12 @@
+// app/api/queue/leave/route.js
 import { NextResponse } from 'next/server'
 import { redis } from '@/lib/redis'
 
-export async function POST(request) {
-  const { uuid } = await request.json()
-  if (!uuid) {
-    return NextResponse.json({ error: 'uuid required' }, { status: 400 })
+export async function POST(req) {
+  const { uuid, serverId } = await req.json()
+  if (!uuid || !serverId) {
+    return NextResponse.json({ error: 'uuid & serverId required' }, { status: 400 })
   }
-
-  // Удаляем все вхождения из очереди
-  await redis.lrem('queue', 0, uuid)
+  await redis.lrem(`queue:${serverId}`, 0, uuid)
   return NextResponse.json({ success: true })
 }
