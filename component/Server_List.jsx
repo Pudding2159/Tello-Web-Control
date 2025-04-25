@@ -2,9 +2,14 @@
 import { useEffect, useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faLocationDot, faCircleDot, faLink, faUser } from '@fortawesome/free-solid-svg-icons'
+import { faLocationDot, faCircleDot, faLink, faUser, faPlay  } from '@fortawesome/free-solid-svg-icons'
+import { useRouter } from 'next/navigation';
 
 export default function ServerList() {
+
+    const [localAppUrl, setLocalAppUrl] = useState('');
+    const router = useRouter();
+
     const [uuid, setUuid] = useState('')
     const [servers, setServers] = useState([])
     const [statusMap, setStatusMap] = useState({})
@@ -91,10 +96,9 @@ export default function ServerList() {
     return (
         <div className="w-full h-full flex justify-center items-center pt-20">
             <div className='w-full max-w-5xl grid grid-cols-2 gap-10'>
-                {/* Левая колонка: список серверов */}
                 <div className="flex-1">
 
-                    <h2 className="text-4xl font-mono">Servers</h2>
+                    <h2 className="text-4xl font-mono">List of Servers</h2>
                     <ul className="list-none p-0 pt-10">
                         {servers.map(({ serverId, url, queueLength }) => {
                             const isSelected = serverId === selectedServerId
@@ -123,14 +127,14 @@ export default function ServerList() {
 
                                     <div className='flex flex-row justify-start items-center  gap-3'>
                                         <FontAwesomeIcon icon={faLocationDot} />
-                                        <p className='text-md font-semibold'>Frankfurt, Germany</p>
+                                        <p className='text-md font-semibold'>Redis server - Frankfurt, Germany</p>
                                     </div>
 
                                     <div className="flex flex-row justify-start items-center text-sm text-left ">
                                         <FontAwesomeIcon icon={faLink} />
                                         <p className='w-auto px-2 font-semibold '> {url}</p>
                                     </div>
-                                    <div className="mt-2">
+                                    <div className="mt-2 flex flex-row gap-3 justify-start items-center ">
                                         {status === 'idle' && (
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); joinServer(serverId) }}
@@ -152,14 +156,30 @@ export default function ServerList() {
                                         )}
                                         {status === 'active' && (
                                             <>
-                                                <span className='border px-3 py-1 rounded-2xl bg-green-600 text-white'>Active (you can control)</span>{' '}
+                                                <span className='border px-3 py-1 rounded-full bg-green-600 text-white '>Active (you can control)</span>{' '}
                                                 <button
                                                     onClick={(e) => { e.stopPropagation(); leaveServer(serverId) }}
                                                     className="px-3 py-1 border rounded-xl bg-gray-500 text-white"
                                                 >
                                                     Disconnect
                                                 </button>
+
+                                                {/* НОВАЯ КНОПКА Control */}
+                                                <button
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        // формируем нужный путь с параметром
+                                                        const target = `/controls?appUrl=${encodeURIComponent(url.trim())}`;
+                                                        // открываем в новой вкладке/окне
+                                                        window.open(target, '_blank', 'noopener,noreferrer');
+                                                    }}
+                                                    className="px-3 py-1 bg-gray-600 text-white rounded-xl flex items-center justify-center gap-2"
+                                                >
+                                                    <FontAwesomeIcon icon={faPlay} />
+                                                    <span>Control</span>
+                                                </button>
                                             </>
+
                                         )}
                                     </div>
                                 </li>
@@ -169,9 +189,9 @@ export default function ServerList() {
                 </div>
 
                 {/* Правая колонка: очередь выбранного сервера */}
-                <div className="flex-1  text-right">
+                <div className="flex-1 text-right border-l border-gray-300">
                     <h2 className="text-4xl font-mono">Usage Queue</h2>
-                    <p className="text-xl font-mono border-b ml-20 pb-5 pt-3">List of queued users:</p>
+                    <p className="text-xl font-mono border-b ml-20 pb-5 pt-3 border-gray-300">List of queued users:</p>
 
                     {selectedServer && (
                         <div className='flex justify-end'>
