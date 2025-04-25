@@ -2,7 +2,14 @@
 
 import { redis } from '@/lib/redis'
 
+// app/api/servers/stream/route.js
+export const runtime = 'nodejs'               // явно Node.js, а не Edge
+export const dynamic = 'force-dynamic'        // запрещаем статическую генерацию
+// (опционально) export const revalidate = 0
+
+
 export async function GET(request) {
+  
   const encoder = new TextEncoder()
 
   const stream = new ReadableStream({
