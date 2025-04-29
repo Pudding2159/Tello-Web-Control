@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import io from 'socket.io-client';
 
+
 function Hero_controls() {
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -12,15 +13,22 @@ function Hero_controls() {
 
     const [socket, setSocket] = useState(null);
     const [videoStreaming, setVideoStreaming] = useState(false);
+    const [videoSrc, setVideoSrc] = useState('');
     const [response, setResponse] = useState('');
     const [error, setError] = useState('');
 
+    // Initialize WebSocket connection
     useEffect(() => {
         if (!appUrl) {
             router.replace('/');
             return;
         }
-        const newSocket = io(appUrl, { transports: ['websocket'], reconnection: true });
+
+        const newSocket = io(appUrl, {
+            transports: ['websocket'],
+            reconnection: true,
+        });
+
         setSocket(newSocket);
 
         newSocket.on('connect', () => {
@@ -31,15 +39,27 @@ function Hero_controls() {
             if (data.status === 'error') {
                 setError(data.message);
             } else {
-                setResponse(JSON.stringify(data.response));
+                setResponse(data.response);
             }
         });
 
-        return () => newSocket.close();
+        newSocket.on('video_frame', (data) => {
+            // prepend the data URI prefix so the <img> can render it
+            setVideoSrc('data:image/jpeg;base64,' + data.image);
+        });
+
+        newSocket.on('disconnect', () => {
+            console.log('WebSocket disconnected');
+        });
+
+        return () => {
+            newSocket.removeAllListeners();
+            newSocket.close();
+        };
     }, [appUrl, router]);
 
     const sendCommand = (command) => {
-        if (socket) {
+        if (socket && socket.connected) {
             socket.emit('command', { command });
             setError('');
         } else {
@@ -48,9 +68,21 @@ function Hero_controls() {
     };
 
     const toggleVideo = () => {
-        setVideoStreaming((prev) => !prev);
-    };
+        if (!socket || !socket.connected) {
+            setError('Socket not connected');
+            return;
+        }
 
+        if (!videoStreaming) {
+            socket.emit('start_video');
+            setVideoStreaming(true);
+        } else {
+            socket.emit('stop_video');
+            setVideoStreaming(false);
+            setVideoSrc(''); // clear last frame
+        }
+        setError('');
+    };
 
 
     return (
@@ -67,7 +99,7 @@ function Hero_controls() {
                 <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12 pt-5 ">
 
                     <div className='flex flex-col  justify-start items-start h-full w-full pt-5'>
-                        <img alt="" src="https://cdn.dribbble.com/userupload/42047401/file/original-1ede16e9804f9c5398e6e710890a95fb.gif"   className="w-full h-1/2 object-cover rounded-3xl"
+                        {/* <img alt="" src="https://cdn.dribbble.com/userupload/42047401/file/original-1ede16e9804f9c5398e6e710890a95fb.gif"   className="w-full h-1/2 object-cover rounded-3xl"
                         />
                         <div className='w-full border-t mt-3'>
                             <h5 className="text-2xl font-mono pt-2">Video Quality</h5>
@@ -79,7 +111,36 @@ function Hero_controls() {
                                 <button onClick={() => sendCommand('')} className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">480p</button>
 
                             </div>
+                        </div> */}
+                        {videoSrc ? (
+                            <img
+                                alt="drone video"
+                                src={videoSrc}
+                                className="w-full h-1/2 object-cover rounded-3xl"
+                            />
+                        ) : (
+                            <div className="w-full h-1/2 bg-gray-200 flex items-center justify-center rounded-3xl">
+                                <p className="text-gray-500">Video stream is off</p>
+                            </div>
+                        )}
+                        <div className="w-full border-t mt-3 pt-2">
+                            <h5 className="text-2xl font-mono">Video Quality</h5>
+                            <div className="grid grid-cols-4 gap-4 pt-5">
+                                <button className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">
+                                    144p
+                                </button>
+                                <button className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">
+                                    240p
+                                </button>
+                                <button className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">
+                                    360p
+                                </button>
+                                <button className="w-full border bg-black text-white py-2 px-3 rounded-xl font-mono">
+                                    480p
+                                </button>
+                            </div>
                         </div>
+
                     </div>
 
 
