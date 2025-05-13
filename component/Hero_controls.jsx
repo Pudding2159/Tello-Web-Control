@@ -5,8 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import io from 'socket.io-client';
 
-
-function Hero_controls() {
+export default function Hero_controls() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const appUrl = searchParams.get('appUrl') || '';
@@ -17,50 +16,25 @@ function Hero_controls() {
     const [response, setResponse] = useState('');
     const [error, setError] = useState('');
 
-    // Initialize WebSocket connection
     useEffect(() => {
         if (!appUrl) {
             router.replace('/');
             return;
         }
-
-        const newSocket = io(appUrl, {
-            transports: ['websocket'],
-            reconnection: true,
-        });
-
+        const newSocket = io(appUrl, { transports: ['websocket'], reconnection: true });
         setSocket(newSocket);
 
-        newSocket.on('connect', () => {
-            console.log('Connected via WebSocket');
-        });
+        newSocket.on('connect', () => console.log('WebSocket connected'));
+        newSocket.on('response', data => data.status === 'error' ? setError(data.message) : setResponse(data.response));
+        newSocket.on('video_frame', data => setVideoSrc('data:image/jpeg;base64,' + data.image));
+        newSocket.on('disconnect', () => console.log('WebSocket disconnected'));
 
-        newSocket.on('response', (data) => {
-            if (data.status === 'error') {
-                setError(data.message);
-            } else {
-                setResponse(data.response);
-            }
-        });
-
-        newSocket.on('video_frame', (data) => {
-            // prepend the data URI prefix so the <img> can render it
-            setVideoSrc('data:image/jpeg;base64,' + data.image);
-        });
-
-        newSocket.on('disconnect', () => {
-            console.log('WebSocket disconnected');
-        });
-
-        return () => {
-            newSocket.removeAllListeners();
-            newSocket.close();
-        };
+        return () => newSocket.disconnect();
     }, [appUrl, router]);
 
-    const sendCommand = (command) => {
+    const sendCommand = cmd => {
         if (socket && socket.connected) {
-            socket.emit('command', { command });
+            socket.emit('command', { command: cmd });
             setError('');
         } else {
             setError('Socket not connected');
@@ -68,21 +42,18 @@ function Hero_controls() {
     };
 
     const toggleVideo = () => {
-        if (!socket || !socket.connected) {
-            setError('Socket not connected');
-            return;
-        }
-
+        if (!socket || !socket.connected) { setError('Socket not connected'); return; }
         if (!videoStreaming) {
             socket.emit('start_video');
             setVideoStreaming(true);
         } else {
             socket.emit('stop_video');
             setVideoStreaming(false);
-            setVideoSrc(''); // clear last frame
+            setVideoSrc('');
         }
         setError('');
     };
+
 
 
     return (
@@ -218,5 +189,4 @@ function Hero_controls() {
 
 
 
-export default Hero_controls;
 
