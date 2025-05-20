@@ -109,7 +109,7 @@ export default function ServerList() {
                                 <li
                                     key={serverId}
                                     onClick={() => setSelectedServerId(serverId)}
-                                    className={`bg-slate-100 shadow-2xl w-full flex flex-col gap-2 mb-4 py-3 px-5 rounded-2xl border-gray-400 cursor-pointer ${isSelected ? 'border-2 border-green-500' : 'border border-gray-300'}`}
+                                    className={`bg-slate-100 shadow-2xl w-full flex flex-col gap-2 mb-4 py-3 px-5 rounded-2xl border-gray-400 cursor-pointer ${isSelected ? ' border-2 border-green-400' : 'border border-gray-300'}`}
                                 >
 
                                     <div className='w-auto flex '>
@@ -119,20 +119,26 @@ export default function ServerList() {
                                         </div>
                                     </div>
                                     <div className='flex flex-row justify-start items-center  gap-3'>
-                                        <p className='text-2xl font-mono'>Server-Test | Id:{serverId.slice(0, 10)}</p>
+                                        <p className='text-2xl font-mono'>Server | Id:{serverId.slice(0, 10)}</p>
 
                                     </div>
-
 
 
                                     <div className='flex flex-row justify-start items-center  gap-3'>
                                         <FontAwesomeIcon icon={faLocationDot} />
-                                        <p className='text-md font-semibold'>Redis server - Frankfurt, Germany</p>
+                                        <p className='text-md font-semibold'>Local server - Košice, Slovakia</p>
                                     </div>
+
+
+                                   
 
                                     <div className="flex flex-row justify-start items-center text-sm text-left ">
                                         <FontAwesomeIcon icon={faLink} />
                                         <p className='w-auto px-2 font-semibold '> {url}</p>
+                                    </div>
+                                     <div className='flex flex-row justify-start items-center  gap-3 text-sm'>
+                                        <FontAwesomeIcon icon={faLocationDot} />
+                                        <p className=' font-semibold'>Redis server - Frankfurt, Germany</p>
                                     </div>
                                     <div className="mt-2 flex flex-row gap-3 justify-start items-center ">
                                         {status === 'idle' && (
