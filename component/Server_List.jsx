@@ -17,7 +17,6 @@ export default function ServerList() {
     const [retry, setRetry] = useState(0)
     const [selectedServerId, setSelectedServerId] = useState(null)
 
-    // 1) UUID один раз
     useEffect(() => {
         let id = localStorage.getItem('clientUuid')
         if (!id) {
@@ -27,7 +26,6 @@ export default function ServerList() {
         setUuid(id)
     }, [])
 
-    // 2) SSE: подписка и автомат-переподключение без сброса состояния
     useEffect(() => {
         const es = new EventSource('/api/servers/stream')
         es.onmessage = (e) => {
@@ -42,7 +40,6 @@ export default function ServerList() {
         return () => es.close()
     }, [retry])
 
-    // 3) Join Queue
     const joinServer = async (serverId) => {
         setStatusMap((m) => ({ ...m, [serverId]: 'waiting' }))
         setPositionMap((m) => ({ ...m, [serverId]: null }))
@@ -80,7 +77,6 @@ export default function ServerList() {
         }, 2000)
     }
 
-    // 4) Leave Queue
     const leaveServer = async (serverId) => {
         await fetch('/api/queue/leave', {
             method: 'POST',

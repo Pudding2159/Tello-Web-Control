@@ -123,54 +123,6 @@ function Main() {
       </div>
 
 
-      <div id="Download" className="px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8 lg:py-20 ">
-        <div className="flex flex-col max-w-screen-lg overflow-hidden bg-white border rounded lg:flex-row sm:mx-auto shadow-xl">
-
-          <div className="relative lg:w-1/3">
-            <img
-              src="https://img.freepik.com/free-psd/3d-rendering-ui-icon_23-2149182284.jpg?t=st=1745156304~exp=1745159904~hmac=b9b99b19a7784d022a08abc107206aaf78fde5283fd35825c56e099b5ed197f7&w=740"
-              alt=""
-              className="object-cover w-full  h-full"
-            />
-          </div>
-
-          <div className="flex flex-col justify-center p-8 bg-white lg:p-16 lg:pl-10 lg:w-2/3">
-            <div>
-              <p className="inline-block px-3 py-px mb-4 text-xs font-semibold tracking-wider text-teal-900 uppercase rounded-full bg-teal-accent-400">
-                for the device
-              </p>
-            </div>
-            <h5 className="mb-3 text-3xl font-extrabold leading-none sm:text-4xl">
-              Download and Connect Devices
-            </h5>
-            <p className="mb-5 text-gray-800">
-              Copy here the link received from the application, this link will be used to connect to the drone and also to transfer data.
-            </p>
-
-            <div className="flex w-full gap-3 items-center">
-              <button
-                type="submit"
-                className="flex flex-row gap-3 items-center justify-center h-12 px-6 mr-6 font-medium  text-white bg-black rounded-xl"
-              >
-                <p>For Windows</p>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Windows_logo_-_2012.svg/1024px-Windows_logo_-_2012.svg.png" alt="" className='h-5 w-5' />
-              </button>
-              <button
-                type="submit" id="ConnecttoDrone"
-                className="flex flex-row gap-3 items-center justify-center h-12 px-6 mr-6 font-medium  text-white bg-black rounded-xl"
-              >
-                <p>
-                  For RasberryPi OS
-                </p>
-                <img src="https://cdn3.iconfinder.com/data/icons/logos-and-brands-adobe/512/272_Raspberry_Pi-512.png" alt="" className='h-6 w-6' />
-              </button>
-
-            </div>
-          </div>
-
-        </div>
-      </div>
-
 
       <div className="px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8 lg:py-10 " >
 
