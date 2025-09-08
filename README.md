@@ -191,7 +191,7 @@ BACKEND_URL = os.environ.get('BACKEND_URL', 'https://tello4web.vercel.app/')
 ---
 ## License
 
-This project is licensed under the [📄 Apache License 2.0](LICENSE) — see the [official text](https://www.apache.org/licenses/LICENSE-2.0).
+This project is licensed under the [📄 Apache License 2.0](./LICENSE.md).
 
 **Important:**  
 This license applies **only to the original code of this project**.  
