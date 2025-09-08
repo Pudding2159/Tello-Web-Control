@@ -1,4 +1,4 @@
-## Project Description
+## Tello-Web-Control
 
 ![Architektúra projektu](./Video%20and%20photos/Video.gif)
 *Video demo*
