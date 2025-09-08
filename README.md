@@ -1,5 +1,11 @@
 ## Project Description
 
+![Architektúra projektu](./Video%20and%20photos/Video.gif)
+*Video demo*
+
+![Architektúra projektu](./Video%20and%20photos/All_page.jpg)
+*screenshots of the 3 project pages*
+
 The project consists of two independent but interconnected applications:
 
 1. **Python server application** (Flask + Ngrok):
@@ -15,12 +21,6 @@ The project consists of two independent but interconnected applications:
    * Receives and displays video
    * Displays server status
    * Automatically registers servers and users in the **Redis** database
-
-![Architektúra projektu](./Video%20and%20photos/Video.gif)
-*Video demo*
-
-![Architektúra projektu](./Video%20and%20photos/All_page.jpg)
-*screenshots of the 3 project pages*
 
 ---
 
